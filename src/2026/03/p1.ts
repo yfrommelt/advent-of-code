@@ -22,12 +22,12 @@ export function solve(input: string): number {
 }
 
 function countSquare(x: number, y: number, lines: string[]): number {
-    const h= lines.length
+    const h = lines.length
     const w = lines[0].length
 
     const sizeMax = Math.max(h, w)
 
-    let count = 0;
+    let count = 0
     for (let s = 1; s < sizeMax; s++) {
         if (lines[x + s]?.[y] === '#' && lines[x][y + s] === '#' && lines[x + s]?.[y + s] === '#') {
             count++
