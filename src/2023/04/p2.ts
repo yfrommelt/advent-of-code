@@ -1,7 +1,6 @@
 import input from './input.txt'
-import { isMainTest } from '../../utils/bun.ts'
 
-if (!isMainTest()) {
+if (import.meta.main) {
     console.log(solve(input))
 }
 

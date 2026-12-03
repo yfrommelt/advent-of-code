@@ -1,8 +1,7 @@
 import input from "./input.txt";
-import { isMainTest } from "../../utils/bun.ts";
 import { Direction, InvalidMove, LabMap, move, turn } from "./shared.ts";
 
-if (!isMainTest()) {
+if (import.meta.main) {
     console.log(solve(input));
 }
 

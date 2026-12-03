@@ -1,8 +1,7 @@
 import input from './input.txt'
 import { Almanac, Almanacs, parseInput } from './shared.ts'
-import { isMainTest } from '../../utils/bun.ts'
 
-if (!isMainTest()) {
+if (import.meta.main) {
     console.log(solve(input))
 }
 

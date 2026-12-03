@@ -1,8 +1,7 @@
 import input from './input.txt'
-import { isMainTest } from '../../utils/bun.ts'
 import { expandMap, getPaireDistance, getPaires, parseMap } from './shared.ts'
 
-if (!isMainTest()) {
+if (import.meta.main) {
     console.log(solve(input, 1_000_000))
 }
 

@@ -1,5 +1,4 @@
 import input from './input.txt'
-import { isMainTest } from '../../utils/bun.ts'
 
 const MAX_AVAILABLE = {
     red: 12,
@@ -7,7 +6,7 @@ const MAX_AVAILABLE = {
     blue: 14,
 }
 
-if (!isMainTest()) {
+if (import.meta.main) {
     console.log(solve(input))
 }
 

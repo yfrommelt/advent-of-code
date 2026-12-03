@@ -1,5 +1,4 @@
 import input from './input.txt'
-import { isMainTest } from '../../utils/bun.ts'
 import {
     getPatternCols,
     type Mirror,
@@ -7,7 +6,7 @@ import {
     type Pattern,
 } from './shared.ts'
 
-if (!isMainTest()) {
+if (import.meta.main) {
     console.log(solve(input))
 }
 

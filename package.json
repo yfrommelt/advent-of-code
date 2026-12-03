@@ -8,7 +8,9 @@
     "typescript": "^7.0.2"
   },
   "scripts": {
-    "run": "bun run",
+    "solve": "bun scripts/runner.ts solve",
+    "check": "bun scripts/runner.ts check",
+    "new": "bun scripts/runner.ts new",
     "test": "bun test",
     "pretty": "prettier src --write"
   },
