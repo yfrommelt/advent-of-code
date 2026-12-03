@@ -1,43 +1,43 @@
-import input from "./input.txt";
-import { Direction, InvalidMove, LabMap, move, turn } from "./shared.ts";
+import input from './input.txt'
+import { Direction, InvalidMove, LabMap, move, turn } from './shared.ts'
 
 if (import.meta.main) {
-    console.log(solve(input));
+    console.log(solve(input))
 }
 
 export function solve(input: string): number {
-    let currentPosition: [number, number] = [0, 0];
-    let currentDirection = Direction.UP;
+    let currentPosition: [number, number] = [0, 0]
+    let currentDirection = Direction.UP
 
-    const map: LabMap = input
-        .split(/\r?\n/)
-        .map((row: string, x) => row.split("").map((cell: string, y) => {
-            if (![".", "#"].includes(cell)) {
-                currentPosition = [x, y];
+    const map: LabMap = input.split(/\r?\n/).map((row: string, x) =>
+        row.split('').map((cell: string, y) => {
+            if (!['.', '#'].includes(cell)) {
+                currentPosition = [x, y]
             }
 
-            return cell;
-        }));
+            return cell
+        })
+    )
 
-    let existed = false;
-    const visited = new Set<string>([currentPosition.join("-")]);
+    let existed = false
+    const visited = new Set<string>([currentPosition.join('-')])
 
     while (!existed) {
         try {
-            currentPosition = move(currentPosition, currentDirection, map);
-            visited.add(currentPosition.join("-"));
+            currentPosition = move(currentPosition, currentDirection, map)
+            visited.add(currentPosition.join('-'))
         } catch (e: unknown) {
             if (e instanceof Error) {
                 if (e.message === InvalidMove.EXITED) {
-                    existed = true;
+                    existed = true
                 }
 
                 if (e.message === InvalidMove.WALL) {
-                    currentDirection = turn(currentDirection);
+                    currentDirection = turn(currentDirection)
                 }
             }
         }
     }
 
-    return visited.size;
+    return visited.size
 }

@@ -39,10 +39,7 @@ function parseThrow(subset: string): Throw {
     return Object.fromEntries(
         subset.split(', ').map((pair) => {
             const matches = pair.match(/(?<number>\d+)\s(?<color>\w+)/)
-            return [
-                matches?.groups?.color,
-                Number(matches?.groups?.number ?? 0),
-            ]
+            return [matches?.groups?.color, Number(matches?.groups?.number ?? 0)]
         })
     )
 }

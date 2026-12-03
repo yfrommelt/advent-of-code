@@ -19,9 +19,7 @@ function solveLine(line: string): number {
     // going up
     datasets[depth].push(0)
     while (depth > 0) {
-        datasets[depth - 1].unshift(
-            (datasets[depth - 1].at(0) ?? 0) - (datasets[depth].at(0) ?? 0)
-        )
+        datasets[depth - 1].unshift((datasets[depth - 1].at(0) ?? 0) - (datasets[depth].at(0) ?? 0))
         depth--
     }
 

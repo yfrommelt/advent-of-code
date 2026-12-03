@@ -1,10 +1,5 @@
 import input from './input.txt'
-import {
-    type Col,
-    getPartIdx,
-    getSurroundNumbers,
-    type Grid,
-} from './shared.ts'
+import { type Col, getPartIdx, getSurroundNumbers, type Grid } from './shared.ts'
 
 if (import.meta.main) {
     console.log(solve(input))

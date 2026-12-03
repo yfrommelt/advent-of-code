@@ -14,9 +14,7 @@ export function solve(input: string): number {
         return 0
     }
 
-    const races = times.map(
-        (time, index) => ({ time, distance: distances[index] }) as Race
-    )
+    const races = times.map((time, index) => ({ time, distance: distances[index] }) as Race)
 
     return races.map(getWinOptionCount).reduce((sum, val) => sum * val, 1)
 }

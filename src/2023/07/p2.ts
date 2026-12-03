@@ -39,9 +39,7 @@ function getHandMultiplier(cards: number[], jokers: number): number {
     const distribution = Object.values(
         cards.filter(Boolean).reduce(
             (distribution, card) => {
-                distribution?.[card]
-                    ? distribution[card]++
-                    : (distribution[card] = 1)
+                distribution?.[card] ? distribution[card]++ : (distribution[card] = 1)
                 return distribution
             },
             {} as Record<number, number>

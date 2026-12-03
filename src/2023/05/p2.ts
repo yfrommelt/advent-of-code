@@ -50,11 +50,9 @@ function getSource(destination: number, almanac: Almanac): number {
     almanac.some((correspondance) => {
         if (
             destination >= correspondance.destinationStart &&
-            destination <=
-                correspondance.destinationStart + correspondance.range
+            destination <= correspondance.destinationStart + correspondance.range
         ) {
-            source +=
-                correspondance.sourceStart - correspondance.destinationStart
+            source += correspondance.sourceStart - correspondance.destinationStart
             return true
         }
     })

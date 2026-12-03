@@ -42,10 +42,8 @@ export function expandMap(map: Map, expansion: number): Map {
     let mapExpanded: Map = map
     mapExpanded.forEach((row, y) => {
         row.forEach((node, x) => {
-            const xExpansion =
-                emptyColIdx.filter((idx) => idx <= x).length * (expansion - 1)
-            const yExpansion =
-                emptyRowIdx.filter((idx) => idx <= y).length * (expansion - 1)
+            const xExpansion = emptyColIdx.filter((idx) => idx <= x).length * (expansion - 1)
+            const yExpansion = emptyRowIdx.filter((idx) => idx <= y).length * (expansion - 1)
             node.x = x + xExpansion
             node.y = y + yExpansion
         })
@@ -56,16 +54,10 @@ export function expandMap(map: Map, expansion: number): Map {
 
 export function getPaires(map: Map): Pair[] {
     const galaxies = map
-        .map((row) =>
-            row
-                .map((node) => (node.type === '#' ? node : undefined))
-                .filter(Boolean)
-        )
+        .map((row) => row.map((node) => (node.type === '#' ? node : undefined)).filter(Boolean))
         .flat() as Node[]
 
-    return galaxies.flatMap((left, index) =>
-        galaxies.slice(index + 1).map((right) => [left, right] as Pair)
-    )
+    return galaxies.flatMap((left, index) => galaxies.slice(index + 1).map((right) => [left, right] as Pair))
 }
 
 export function getPaireDistance([left, right]: Pair): number {

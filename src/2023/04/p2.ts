@@ -34,8 +34,7 @@ function parseCard(line: string): Card {
 
     return {
         number,
-        matches: drawsNumber.filter((number) => winingNumber.includes(number))
-            .length,
+        matches: drawsNumber.filter((number) => winingNumber.includes(number)).length,
         copies: 1,
     } as Card
 }

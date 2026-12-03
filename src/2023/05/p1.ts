@@ -22,12 +22,8 @@ function getLocation(seed: number, almanacs: Almanacs): number {
 function getDestination(source: number, almanac: Almanac): number {
     let destination = source
     almanac.some((correspondance) => {
-        if (
-            source >= correspondance.sourceStart &&
-            source <= correspondance.sourceStart + correspondance.range
-        ) {
-            destination +=
-                correspondance.destinationStart - correspondance.sourceStart
+        if (source >= correspondance.sourceStart && source <= correspondance.sourceStart + correspondance.range) {
+            destination += correspondance.destinationStart - correspondance.sourceStart
             return true
         }
     })

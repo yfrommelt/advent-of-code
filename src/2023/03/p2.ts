@@ -1,10 +1,5 @@
 import input from './input.txt'
-import {
-    type Col,
-    getPartIdx,
-    getSurroundNumbers,
-    type Grid,
-} from './shared.ts'
+import { type Col, getPartIdx, getSurroundNumbers, type Grid } from './shared.ts'
 
 if (import.meta.main) {
     console.log(solve(input))
@@ -36,9 +31,7 @@ function getGearsRatio(grid: Grid): number[] {
     let surroundingNumbers: Col[] = []
     grid.forEach((row) => {
         row.forEach((col) => {
-            surroundingNumbers = surroundingNumbers.concat(
-                filterSurroundNumbers(getSurroundNumbers(grid, col), grid)
-            )
+            surroundingNumbers = surroundingNumbers.concat(filterSurroundNumbers(getSurroundNumbers(grid, col), grid))
         })
     })
 
@@ -52,10 +45,7 @@ function getGearsRatio(grid: Grid): number[] {
     for (let i = 0; i < partsIdx.length - 1; i = i + 2) {
         const part1Idx = partsIdx[i]
         const part2Idx = partsIdx[i + 1]
-        output.push(
-            Number(part1Idx.split('-').at(2)) *
-                Number(part2Idx.split('-').at(2))
-        )
+        output.push(Number(part1Idx.split('-').at(2)) * Number(part2Idx.split('-').at(2)))
     }
 
     return output
@@ -77,10 +67,7 @@ function filterSurroundNumbers(surroundingNumbers: Col[], grid: Grid): Col[] {
     const colsIdx = surroundingNumbers.map((col) => col.colIdx)
     const rowIdx = surroundingNumbers.at(0)?.rowIdx ?? 0
     const centerCol = grid[rowIdx][Math.min(...colsIdx) + 1]
-    if (
-        Math.max(...colsIdx) - Math.min(...colsIdx) > 1 &&
-        !centerCol.value.match(/\d/)
-    ) {
+    if (Math.max(...colsIdx) - Math.min(...colsIdx) > 1 && !centerCol.value.match(/\d/)) {
         return surroundingNumbers
     }
 

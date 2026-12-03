@@ -15,9 +15,7 @@ export function solveLine(line: string) {
     const [schema, rawValidation] = line.split(' ')
     const validation = rawValidation.split(',').map(Number)
     const unknownMatches = [...schema.matchAll(/\?/g)]
-    const unknownIdx: number[] = unknownMatches.map(
-        (match) => match.index as number
-    )
+    const unknownIdx: number[] = unknownMatches.map((match) => match.index as number)
 
     const possibleArrangements = getPossibleArrangements(unknownIdx.length)
 
@@ -44,10 +42,7 @@ function isSchemaValid(schema: string, validation: number[]): boolean {
         .split(' ')
         .map((part) => part.length)
 
-    return (
-        groups.length === validation.length &&
-        groups.every((val, index) => val === validation[index])
-    )
+    return groups.length === validation.length && groups.every((val, index) => val === validation[index])
 }
 
 function getPossibleArrangements(amount: number): string[][] {

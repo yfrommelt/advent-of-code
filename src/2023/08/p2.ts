@@ -9,9 +9,7 @@ export function solve(input: string): number {
     const instructions = input.split(/\r?\n/).at(0) as string
     const map = parseMap(input)
 
-    const startingPositions = Object.keys(map).filter((position) =>
-        position.endsWith('A')
-    )
+    const startingPositions = Object.keys(map).filter((position) => position.endsWith('A'))
 
     const steps = startingPositions.map((position) => {
         let steps = 0

@@ -21,9 +21,6 @@ export function parseMap(input: string): Map {
     return map
 }
 
-export function getInstruction(
-    instructions: string,
-    steps: number
-): keyof Direction {
+export function getInstruction(instructions: string, steps: number): keyof Direction {
     return instructions[steps % instructions.length] as keyof Direction
 }

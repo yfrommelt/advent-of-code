@@ -1,36 +1,31 @@
-import input from "./input.txt";
+import input from './input.txt'
 
 if (import.meta.main) {
-    console.log(solve(input));
+    console.log(solve(input))
 }
 
 export function solve(input: string): number {
-    const rows = input.split(/\r?\n/);
-    const antennas = parseMap(rows);
+    const rows = input.split(/\r?\n/)
+    const antennas = parseMap(rows)
 
-    let antinodes: AntinodeMap = [];
+    let antinodes: AntinodeMap = []
     antennas.forEach((a) => {
         antennas.forEach((b) => {
             if (a !== b && a.frequency === b.frequency) {
-                antinodes = antinodes.concat(getAntinodes(a, b));
+                antinodes = antinodes.concat(getAntinodes(a, b))
             }
-        });
-    });
+        })
+    })
 
     const antinodesInBounds = antinodes.filter((antinode) => {
-        return antinode.x >= 0 &&
-            antinode.x <= rows[0].length &&
-            antinode.y >= 0 &&
-            antinode.y <= rows.length;
-    });
+        return antinode.x >= 0 && antinode.x <= rows[0].length && antinode.y >= 0 && antinode.y <= rows.length
+    })
 
     const antinodesUnique = antinodesInBounds.filter((antinode, index, self) => {
-        return index === self.findIndex((node) => (
-            node.x === antinode.x && node.y === antinode.y
-        ));
-    });
+        return index === self.findIndex((node) => node.x === antinode.x && node.y === antinode.y)
+    })
 
-    return antinodesUnique.length;
+    return antinodesUnique.length
 }
 
 type Node = {
@@ -43,40 +38,40 @@ type AntennaMap = Node[]
 type AntinodeMap = Node[]
 
 function parseMap(rows: string[]): AntennaMap {
-    const antennas: AntennaMap = [];
+    const antennas: AntennaMap = []
     rows.forEach((line: string, y) => {
-        line.split("").forEach((frequency: string, x) => {
-            if (frequency !== ".") {
+        line.split('').forEach((frequency: string, x) => {
+            if (frequency !== '.') {
                 antennas.push({
                     x,
                     y,
-                    frequency
-                });
+                    frequency,
+                })
             }
-        });
-    });
+        })
+    })
 
-    return antennas;
+    return antennas
 }
 
 function getAntinodes(a: Node, b: Node): AntinodeMap {
-    const deltaX = Math.abs(a.x - b.x);
-    const deltaY = Math.abs(a.y - b.y);
+    const deltaX = Math.abs(a.x - b.x)
+    const deltaY = Math.abs(a.y - b.y)
 
-    const antinodes: AntinodeMap = [];
+    const antinodes: AntinodeMap = []
     if (a.x < b.x && a.y < b.y) {
-        antinodes.push({ x: a.x - deltaX, y: a.y - deltaY, frequency: a.frequency });
-        antinodes.push({ x: b.x + deltaX, y: b.y + deltaY, frequency: a.frequency });
+        antinodes.push({ x: a.x - deltaX, y: a.y - deltaY, frequency: a.frequency })
+        antinodes.push({ x: b.x + deltaX, y: b.y + deltaY, frequency: a.frequency })
     } else if (a.x > b.x && a.y > b.y) {
-        antinodes.push({ x: a.x + deltaX, y: a.y + deltaY, frequency: a.frequency });
-        antinodes.push({ x: b.x - deltaX, y: b.y - deltaY, frequency: a.frequency });
+        antinodes.push({ x: a.x + deltaX, y: a.y + deltaY, frequency: a.frequency })
+        antinodes.push({ x: b.x - deltaX, y: b.y - deltaY, frequency: a.frequency })
     } else if (a.x < b.x && a.y > b.y) {
-        antinodes.push({ x: a.x - deltaX, y: a.y + deltaY, frequency: a.frequency });
-        antinodes.push({ x: b.x + deltaX, y: b.y - deltaY, frequency: a.frequency });
+        antinodes.push({ x: a.x - deltaX, y: a.y + deltaY, frequency: a.frequency })
+        antinodes.push({ x: b.x + deltaX, y: b.y - deltaY, frequency: a.frequency })
     } else if (a.x > b.x && a.y < b.y) {
-        antinodes.push({ x: a.x + deltaX, y: a.y - deltaY, frequency: a.frequency });
-        antinodes.push({ x: b.x - deltaX, y: b.y + deltaY, frequency: a.frequency });
+        antinodes.push({ x: a.x + deltaX, y: a.y - deltaY, frequency: a.frequency })
+        antinodes.push({ x: b.x - deltaX, y: b.y + deltaY, frequency: a.frequency })
     }
 
-    return antinodes;
+    return antinodes
 }

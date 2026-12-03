@@ -1,10 +1,5 @@
 import input from './input.txt'
-import {
-    getPatternCols,
-    type Mirror,
-    parsePatterns,
-    type Pattern,
-} from './shared.ts'
+import { getPatternCols, type Mirror, parsePatterns, type Pattern } from './shared.ts'
 
 if (import.meta.main) {
     console.log(solve(input))

@@ -107,10 +107,7 @@ function getSurroundingNodes(node: Node, map: Map): Node[] {
 
     Object.keys(all).forEach((key: string) => {
         const cardinal = key as CardinalKeys
-        if (
-            !node[cardinal] ||
-            !all?.[cardinal]?.[matchingConnexion[cardinal]]
-        ) {
+        if (!node[cardinal] || !all?.[cardinal]?.[matchingConnexion[cardinal]]) {
             delete all[cardinal]
         }
     })

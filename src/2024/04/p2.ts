@@ -1,32 +1,32 @@
-import input from "./input.txt";
+import input from './input.txt'
 
 if (import.meta.main) {
-    console.log(solve(input));
+    console.log(solve(input))
 }
 
 export function solve(input: string): number {
-    const rows = input.split(/\r?\n/);
+    const rows = input.split(/\r?\n/)
 
-    let sum = 0;
+    let sum = 0
     rows.forEach((row, i) => {
-        row.split("").forEach((char, j) => {
-            if (char === "A" && checkSurrounding(rows, i, j)) {
-                sum++;
+        row.split('').forEach((char, j) => {
+            if (char === 'A' && checkSurrounding(rows, i, j)) {
+                sum++
             }
-        });
-    });
+        })
+    })
 
-    return sum;
+    return sum
 }
 
 function checkSurrounding(rows: string[], i: number, j: number): boolean {
-    const topLeft = rows[i - 1]?.[j - 1];
-    const topRight = rows[i - 1]?.[j + 1];
-    const bottomLeft = rows[i + 1]?.[j - 1];
-    const bottomRight = rows[i + 1]?.[j + 1];
+    const topLeft = rows[i - 1]?.[j - 1]
+    const topRight = rows[i - 1]?.[j + 1]
+    const bottomLeft = rows[i + 1]?.[j - 1]
+    const bottomRight = rows[i + 1]?.[j + 1]
 
-    const isTopRightToBottomLeft = (topLeft === "M" && bottomRight === "S") || topLeft === "S" && bottomRight === "M";
-    const isTopLeftToBottomRight = (topRight === "M" && bottomLeft === "S") || topRight === "S" && bottomLeft === "M";
+    const isTopRightToBottomLeft = (topLeft === 'M' && bottomRight === 'S') || (topLeft === 'S' && bottomRight === 'M')
+    const isTopLeftToBottomRight = (topRight === 'M' && bottomLeft === 'S') || (topRight === 'S' && bottomLeft === 'M')
 
-    return isTopRightToBottomLeft && isTopLeftToBottomRight;
+    return isTopRightToBottomLeft && isTopLeftToBottomRight
 }
