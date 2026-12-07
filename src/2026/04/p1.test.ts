@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
-import { solve, solveBarcode } from './p1.ts'
+import { solve } from './p1.ts'
 import input from './input.test.txt'
+import { solveBarcode } from './shared.ts'
 
 test('test solve input function', () => {
     expect(solveBarcode('rgbrgbrgbr')).toBe(3)
